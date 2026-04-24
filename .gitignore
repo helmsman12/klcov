@@ -23,6 +23,7 @@ var/
 wheels/
 wandb/
 outputs/
+checkpoints/
 share/python-wheels/
 *.egg-info/
 .installed.cfg

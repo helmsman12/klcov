@@ -1110,7 +1110,12 @@ class RayPPOTrainer:
                                 last_val_metrics = val_metrics
                         metrics.update(val_metrics)
 
-                    if self.config.trainer.save_freq > 0 and (is_last_step or self.global_steps % self.config.trainer.save_freq == 0):
+                    save_steps = self.config.trainer.get("save_steps", None)
+                    if save_steps is not None:
+                        should_save = self.global_steps in save_steps
+                    else:
+                        should_save = self.config.trainer.save_freq > 0 and (is_last_step or self.global_steps % self.config.trainer.save_freq == 0)
+                    if should_save:
                         with _timer("save_checkpoint", timing_raw):
                             self._save_checkpoint()
 
